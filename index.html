@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="teste.css">
+  <title>Punk Sites | Universo Cyberpunk 2077</title>
+</head>
+<body class="cyber-grid scanlines" id="cyber-body">
+
+  <audio id="click-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+
+  <div class="system-status-bar">
+    <span>SYSTEM: CORE_OS_v5.0</span>
+    <span id="live-clock">LOGGING TIME...</span>
+    <span class="pulse">● NETRUNNER MODE ON</span>
+  </div>
+
+  <header class="main-header">
+    <div class="logo">
+      <img src="punk site.jpg" alt="Punk Sites Logo" height="200" width="auto">
+    </div>
+    <header class="main-header">
+      <nav class="main-nav" aria-label="Navegação principal">
+         <ul>
+           <li><a href="site1.html">SOBRE O JOGO</a></li>
+           <li><a href="site2.html">MISSÕES</a></li>
+           <li><a href="site3.html">TECNOLOGIA</a></li>
+           <li><a href="resumo.html">SÉRIE</a></li>
+         
+         </ul>
+       </nav>
+     </header>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <ul>
+        <li><button class="nav-btn active" onclick="switchTab('geral')">INFORMAÇÕES</button></li>
+      </ul>
+    </nav>
+  </header>
+ 
+
+  <main class="content-container">
+    
+    <section id="tab-geral" class="tab-content active-tab">
+      <h2 class="sr-only">Visão Geral do Jogo</h2>
+      
+      <article class="card">
+        <h3>INFORMAÇÕES</h3>
+        <p>
+          Cyberpunk 2077 é um RPG de ação em mundo aberto desenvolvido pela CD Projekt Red.
+          O jogo se passa em Night City, uma megacidade futurista dominada por corporações.
+          Você controla V, um mercenário personalizável que busca sobreviver.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>COMO FUNCIONA</h3>
+        <p>
+          Através de modificações corporais (cyberwares) e ramificações de habilidades, você molda seu estilo de jogo — seja como um hacker furtivo ou um combatente focado em força bruta.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>ÚLTIMAS NOVIDADES</h3>
+        <ul>
+          <li><strong>Atualização 2.12:</strong> Correções de estabilidade e melhorias.</li>
+          <li><strong>Phantom Liberty:</strong> A expansão de suspense de espionagem.</li>
+          <li><strong>Cyberpunk: Edgerunners:</strong> Detalhes sobre o bando de David Martinez.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="tab-requisitos" class="tab-content">
+      <article class="card table-card">
+        <h3>REQUISITOS RECOMENDADOS (PC)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Especificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Processador</td><td>Core i7-12700 / Ryzen 7 7800X3D</td></tr>
+            <tr><td>Memória RAM</td><td>16 GB</td></tr>
+            <tr><td>Placa de Vídeo</td><td>RTX 3080 / RX 6800 XT</td></tr>
+            <tr><td>Armazenamento</td><td>70 GB SSD</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+      <div class="sidebar-box">
+        <h3>OUTROS LINKS</h3>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><a href="https://www.cyberpunk.net/" target="_blank" rel="noopener">SITE OFICIAL</a></li>
+           <li> <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/" target="_blank" rel="noopener">COMPRAR NA STEAM</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <details class="support-details">
+        <summary>Suporte do Sistema</summary>
+        <p>Este console permite acesso a arquivos confidenciais sobre David Martinez e a Arasaka.</p>
+      </details>
+
+      <div class="modal-section">
+        <button type="button" class="btn-neon" onclick="document.getElementById('meuModal').showModal()">Aviso de Direitos</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <dialog id="meuModal" class="custom-modal">
+    <h2>Aviso Importante</h2>
+    <p>Este site é um projeto acadêmico. Todos os direitos de imagem e marca pertencem à CD Projekt Red.</p>
+    <button type="button" class="btn-close" onclick="document.getElementById('meuModal').close()">Fechar</button>
+  </dialog>
+
+  <footer class="page-footer">    
+    <div class="footer-container">
+      <p>&copy; 2026 - Desenvolvido por <strong>Pedro Henrique Goulart Vaz</strong> | 1º DS</p>
+    </div>
+  </footer>
+
+  
+<script>
+// 1. Sistema de Notificações Pop-up (ICE Alerts)
+function showCyberAlert(mensagem, tipo = 'info') {
+  // Cria o elemento do alerta de forma dinâmica
+  const alertBox = document.createElement('div');
+  
+  // Define classes base e cores dependendo do tipo (info ou perigo)
+  alertBox.className = `cyber-alert ${tipo === 'danger' ? 'alert-danger' : 'alert-info'}`;
+  alertBox.innerHTML = `<span>[SISTEMA]: ${mensagem}</span>`;
+  
+  // Estilização rápida via JS para garantir que fique flutuando na tela
+  Object.assign(alertBox.style, {
+    position: 'fixed',
+    bottom: '20px',
+    right: '20px',
+    padding: '15px 25px',
+    background: tipo === 'danger' ? '#ff0055' : '#00ffcc',
+    color: '#000',
+    fontFamily: 'monospace',
+    fontWeight: 'bold',
+    borderLeft: '5px solid #000',
+    boxShadow: '0 0 15px rgba(0,0,0,0.5)',
+    zIndex: '9999',
+    opacity: '0',
+    transform: 'translateY(20px)',
+    transition: 'all 0.3s ease'
+  });
+
+  document.body.appendChild(alertBox);
+
+  // Animação de entrada
+  setTimeout(() => {
+    alertBox.style.opacity = '1';
+    alertBox.style.transform = 'translateY(0)';
+  }, 100);
+
+  // Remove o alerta automaticamente após 4 segundos
+  setTimeout(() => {
+    alertBox.style.opacity = '0';
+    alertBox.style.transform = 'translateY(20px)';
+    setTimeout(() => alertBox.remove(), 300);
+  }, 4000);
+}
+
+// Disparar um alerta de boas-vindas assim que a página carregar
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    showCyberAlert("BRECHA DE SEGURANÇA DETECTADA. EVITE RASTREAMENTO DA ARASAKA.", "info");
+  }, 2000);
+});
+
+
+// 2. Modificação Segura do Terminal Existente (Easter Egg)
+// Captura o input original sem sobrescrever o eventListener antigo
+const inputTerminalOriginal = document.getElementById('terminal-input');
+if (inputTerminalOriginal) {
+  inputTerminalOriginal.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const comando = inputTerminalOriginal.value.trim().toLowerCase();
+      
+      // Se o usuário digitar 'matrix' ou 'override' no seu terminal atual:
+      if (comando === 'matrix' || comando === 'override') {
+        showCyberAlert("SISTEMA SOBRESCREVIDO PELO NETRUNNER.", "danger");
+        
+        // Efeito visual temporário piscando o corpo do site
+        const bodyEl = document.getElementById('cyber-body');
+        bodyEl.style.filter = 'matrix(1, 2, 3, 4, 5, 6) hue-rotate(90deg)';
+        setTimeout(() => {
+          bodyEl.style.filter = 'none';
+        }, 1500);
+      }
+    }
+  });
+}
+
+
+// 3. Efeito Glitch de Áudio Opcional nos Links de Navegação
+// Executa o som que você já tem configurado quando passarem o mouse nos links da barra principal
+document.querySelectorAll('.main-nav a, .main-nav button').forEach(elemento => {
+  elemento.addEventListener('mouseenter', () => {
+    // Toca o som suavemente ao passar o mouse (hover)
+    const somHover = document.getElementById('click-sound');
+    if (somHover) {
+      const cloneSom = somHover.cloneNode(); // Clona para permitir reproduções rápidas seguidas
+      cloneSom.volume = 0.2; // Volume mais baixo para o hover não irritar
+      cloneSom.play().catch(() => {}); // O catch evita erros caso o navegador bloqueie o áudio inicial
+    }
+  });
+});
+</script>
+<div class="sidebar-box intel-database" style="border: 1px solid #00ffcc; background: rgba(4, 20, 18, 0.9); margin-bottom: 20px; padding: 15px; font-family: monospace; box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);">
+  <h3 style="color: #00ffcc; margin-top: 0; text-transform: uppercase; font-size: 1.1em; letter-spacing: 2px; border-bottom: 1px dashed #00ffcc; padding-bottom: 5px;">
+    💾 ARQUIVOS DE INTEL & NOTÍCIAS
+  </h3>
+  
+  <div style="margin-bottom: 15px;">
+    <label for="char-selector" style="color: #00ffcc; font-size: 0.85em; display: block; margin-bottom: 5px;">[SELECIONAR PERFIL]:</label>
+    <select id="char-selector" style="background: #000; color: #00ffcc; border: 1px solid #00ffcc; width: 100%; padding: 5px; font-family: monospace; cursor: pointer;">
+      <option value="">-- Escolha um Personagem --</option>
+      <option value="v">V (Protagonista)</option>
+      <option value="johnny">Johnny Silverhand</option>
+      <option value="david">David Martinez</option>
+      <option value="lucy">Lucy (Lucyna Kushinada)</option>
+      <option value="rebecca">Rebecca</option>
+      <option value="smasher">Adam Smasher</option>
+    </select>
+  </div>
+
+  <div id="char-display" style="background: rgba(0,0,0,0.6); border: 1px solid #00ffcc; padding: 10px; min-height: 80px; font-size: 0.85em; color: #fff; margin-bottom: 15px; border-radius: 2px;">
+    <span style="color: #888;">> Aguardando seleção de alvos...</span>
+  </div>
+
+  <div style="border-top: 1px solid #00ffcc; padding-top: 10px;">
+    <span style="color: #ffff00; font-size: 0.85em; font-weight: bold; display: block; margin-bottom: 5px;">📢 PLANTÃO NIGHT CITY (LIVE):</span>
+    <div id="live-news-feed" style="background: #000; color: #ffff00; padding: 8px; font-size: 0.85em; border-left: 3px solid #ffff00; min-height: 40px; transition: all 0.5s ease;">
+      Conectando ao satélite da InfoCompass...
+    </div>
+  </div>
+</div>
+<script>// ==========================================
+// SISTEMA INTEGRADO DE INTEL E NOTÍCIAS NC
+// ==========================================
+(() => {
+  // 1. Banco de Dados dos Personagens
+  const dadosPersonagens = {
+    v: "<b>NOME:</b> V<br><b>STATUS:</b> morto/Desconhecido<br><b>CLASSIFICAÇÃO:</b> Mercenário Lendário<br><b>BIO:</b> Portador do biochip Relic. Conhecido por invadir a Torre Arasaka e virar a maior lenda viva do Afterlife.",
+    johnny: "<b>NOME:</b> Johnny Silverhand<br><b>STATUS:</b> Morto (Digitalizado)<br><b>CLASSIFICAÇÃO:</b> Rockerboy / Terrorista<br><b>BIO:</b> Ex-vocalista do Samurai. Explodiu a Torre Arasaka em 2023 com uma ogiva nuclear. Sua mente agora está presa no chip Relic.",
+    david: "<b>NOME:</b> David Martinez<br><b>STATUS:</b> Falecido<br><b>CLASSIFICAÇÃO:</b> Cyberpunk / Edgerunner<br><b>BIO:</b> Garoto de Santo Domingo que escalou o submundo até virar líder do bando. Usava o implante militar Sandevistan. caiu na Torre Arasaka.",
+    lucy: "<b>NOME:</b> Lucy<br><b>STATUS:</b> Localização Desconhecida (Lua?)<br><b>CLASSIFICAÇÃO:</b> Netrunner Nível S<br><b>BIO:</b> Fugitiva da Arasaka quando criança. Ex-membro da equipe de David. Especialista em cabos monofilamento e invasões profundas na dark net.",
+    rebecca: "<b>NOME:</b> Rebecca<br><b>STATUS:</b> Falecida<br><b>CLASSIFICAÇÃO:</b> Solo / Gatilho Fácil<br><b>BIO:</b> Extremamente leal e caótica. Especialista em armas pesadas de calibre grosso. Esmagada em combate durante a invasão de 2076.",
+    smasher: "<b>NOME:</b> Adam Smasher<br><b>STATUS:</b> Destruído<br><b>CLASSIFICAÇÃO:</b> Quase Ciborgue  / Segurança Arasaka<br><b>BIO:</b> Quase 100% máquina, o pesadelo de Night City. Responsável pela morte de Johnny Silverhand e David Martinez. Morto por V."
+  };
+
+  // 2. Feed de Notícias em Tempo Real de 2026
+  const plantaoNoticias = [
+    "⚠️ [NCPD]: Tiroteio severo reportado em Kabuki. Evitem a rota expressa.",
+    "🚀 [MÍDIA]: Corporação Orbital Air anuncia novos voos turísticos para a Lua nesta semana.",
+    "💊 [SAÚDE]: Trauma Team alerta sobre lote de Cyberwares falsificados circulando em Santo Domingo.",
+    "🎰 [REDE]: Cassinos de Japantown registram blecaute misterioso. Suspeita de ataque Netrunner.",
+    "🎸 [CULTURA]: Música antiga do 'Samurai' volta ao topo das paradas nas rádios de Night City.",
+    "🔥 [REDE]: Conexões com a Blackwall oscilaram nos servidores de Pacifica. Risco de Ciberpsicose aumentado."
+  ];
+
+  // Função para rodar as notícias
+  function atualizarNoticiasAoVivo() {
+    const feedEl = document.getElementById('live-news-feed');
+    if (feedEl) {
+      // Faz um efeito rápido de sumir e aparecer (glitch visual)
+      feedEl.style.opacity = '0.3';
+      
+      setTimeout(() => {
+        const noticiaAleatoria = plantaoNoticias[Math.floor(Math.random() * plantaoNoticias.length)];
+        feedEl.innerHTML = noticiaAleatoria;
+        feedEl.style.opacity = '1';
+        
+        // Toca o som de clique do seu site sempre que a notícia atualizar!
+        if (typeof playTechSound === 'function') { playTechSound(); }
+      }, 300);
+    }
+  }
+
+  // Monitora o evento do seletor e do feed quando a página carrega
+  window.addEventListener('DOMContentLoaded', () => {
+    const selector = document.getElementById('char-selector');
+    const display = document.getElementById('char-display');
+
+    // Escuta a mudança de personagem no menu Dropdown
+    if (selector && display) {
+      selector.addEventListener('change', (e) => {
+        const chave = e.target.value;
+        if (chave && dadosPersonagens[chave]) {
+          display.innerHTML = dadosPersonagens[chave];
+          display.style.borderColor = "#00ffcc";
+        } else {
+          display.innerHTML = '<span style="color: #888;">> Aguardando seleção de alvos...</span>';
+          display.style.borderColor = "rgba(0, 255, 204, 0.4)";
+        }
+        // Toca o som padrão do seu site
+        if (typeof playTechSound === 'function') { playTechSound(); }
+      });
+    }
+
+    // Inicia o feed de notícias e atualiza a cada 7 segundos
+    atualizarNoticiasAoVivo();
+    setInterval(atualizarNoticiasAoVivo, 7000);
+  });
+})();
+</script>
+</body>
+</html>
